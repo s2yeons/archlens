@@ -35,9 +35,9 @@ function printJson(report: Report): void {
   console.log(
     JSON.stringify(
       {
-        score: report.score,
+        errors: report.errors,
+        warnings: report.warnings,
         filesScanned: report.filesScanned,
-        issues: report.issues,
       },
       null,
       2
@@ -52,18 +52,23 @@ function printReport(report: Report): void {
   console.log(chalk.bold.white("  ARCHLENS REPORT"));
   console.log(divider + "\n");
 
-  const scoreColor =
-    report.score >= 80 ? chalk.green : report.score >= 60 ? chalk.yellow : chalk.red;
-
-  console.log(chalk.bold("Score: ") + scoreColor(`${report.score} / 100`) + "\n");
-
-  if (report.issues.length > 0) {
-    console.log(chalk.bold("Issues:"));
-    for (const issue of report.issues) {
-      console.log(chalk.red("  ✖ ") + issue);
+  if (report.errors.length > 0) {
+    console.log(chalk.bold.red(`Errors: ${report.errors.length}`));
+    for (const error of report.errors) {
+      console.log(chalk.red("  ✖ ") + error);
     }
     console.log();
-  } else {
+  }
+
+  if (report.warnings.length > 0) {
+    console.log(chalk.bold.yellow(`Warnings: ${report.warnings.length}`));
+    for (const warning of report.warnings) {
+      console.log(chalk.yellow("  ⚠ ") + warning);
+    }
+    console.log();
+  }
+
+  if (report.errors.length === 0 && report.warnings.length === 0) {
     console.log(chalk.green("✔ No issues found.\n"));
   }
 

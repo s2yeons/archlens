@@ -4,12 +4,12 @@ import {
   analyzeReact,
   analyzeDependencies,
 } from "@archlens/analyzer";
-import { calculateScore, generateIssues } from "@archlens/rules";
+import { applyRules } from "@archlens/rules";
 
 export interface Report {
-  score: number;
+  errors: string[];
+  warnings: string[];
   filesScanned: number;
-  issues: string[];
   details: Record<string, unknown>;
 }
 
@@ -22,13 +22,12 @@ export async function runAnalysis(projectPath: string): Promise<Report> {
     analyzeDependencies(projectPath),
   ]);
 
-  const score = calculateScore({ cycles, largeFiles, clientComponentFiles });
-  const issues = generateIssues({ cycles, largeFiles, clientComponentFiles });
+  const { errors, warnings } = applyRules({ cycles, largeFiles, clientComponentFiles });
 
   return {
-    score,
+    errors,
+    warnings,
     filesScanned: totalFiles,
-    issues,
     details: {
       largeFiles,
       clientComponentFiles,
