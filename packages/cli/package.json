@@ -1,0 +1,38 @@
+{
+  "name": "archlens",
+  "version": "1.0.0",
+  "description": "Analyze React/Next.js frontend architecture health",
+  "bin": {
+    "archlens": "./dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts"
+  },
+  "dependencies": {
+    "@archlens/core": "*",
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "architecture",
+    "lint",
+    "cli"
+  ],
+  "license": "MIT"
+}

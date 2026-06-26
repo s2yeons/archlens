@@ -1,0 +1,17 @@
+{
+  "name": "@archlens/analyzer",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "madge": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/madge": "^5.0.3",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.5"
+  }
+}

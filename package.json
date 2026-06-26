@@ -1,0 +1,15 @@
+{
+  "name": "archlens",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/rules && npm run build --workspace=packages/analyzer && npm run build --workspace=packages/core && npm run build --workspace=packages/cli",
+    "dev": "npm run dev --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
